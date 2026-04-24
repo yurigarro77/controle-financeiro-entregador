@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova senha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-auth">
+            <div class="auth-topo">
+                <h1>Nova senha</h1>
+                <p>Agora defina sua nova senha.</p>
+            </div>
+
+            {% if erro %}
+            <div class="alerta-erro">
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="form-auth">
+                <div class="campo-form">
+                    <label for="nova_senha">Nova senha</label>
+                    <div class="senha-wrapper">
+                        <input type="password" name="nova_senha" id="nova_senha" required>
+                        <button type="button" class="toggle-senha" onclick="toggleSenha('nova_senha', this)">👁</button>
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label for="confirmar_senha">Confirmar nova senha</label>
+                    <div class="senha-wrapper">
+                        <input type="password" name="confirmar_senha" id="confirmar_senha" required>
+                        <button type="button" class="toggle-senha" onclick="toggleSenha('confirmar_senha', this)">👁</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-auth">Salvar nova senha</button>
+            </form>
+
+            <div class="auth-rodape">
+                <a href="/login">Voltar para login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSenha(id, botao) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+            botao.textContent = input.type === "password" ? "👁" : "🙈";
+        }
+    </script>
+</body>
+</html>

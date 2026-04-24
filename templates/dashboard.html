@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="header-azul">
+    <div class="header-container">
+        <div class="header-esquerda">
+            <h1>Controle Financeiro do Entregador</h1>
+        </div>
+
+        <div class="header-direita">
+            <span class="usuario-nome">👤 {{ session.usuario_nome }}</span>
+            <a href="/logout" class="btn-logout">Sair</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="acoes-topo">
+        <a href="/planejar-mes" class="btn-planejar">+ Planejar</a>
+
+        <form method="GET" action="/" class="filtro-moderno">
+            <input type="month" name="mes" value="{{ mes_filtro }}">
+            <button type="submit" class="btn-filtrar">Filtrar</button>
+            <a href="/" class="btn-limpar">Limpar</a>
+        </form>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total de Meta</h3>
+            <p>R$ {{ "%.2f"|format(total_meta) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Ganho</h3>
+            <p>R$ {{ "%.2f"|format(total_ganho) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total de Sobra</h3>
+            <p>R$ {{ "%.2f"|format(total_sobra) }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Diferença Total</h3>
+            <p>R$ {{ "%.2f"|format(total_diferenca) }}</p>
+        </div>
+    </div>
+
+    <div class="graficos-grid">
+        <div class="grafico-card">
+            <h3>Meta x Ganho por dia</h3>
+            <canvas id="graficoMetasGanhos"></canvas>
+        </div>
+
+        <div class="grafico-card">
+            <h3>Evolução dos ganhos</h3>
+            <canvas id="graficoEvolucao"></canvas>
+        </div>
+    </div>
+
+    <div class="tabela-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Dia</th>
+                    <th>Semana</th>
+                    <th>Meta</th>
+                    <th>Ganho</th>
+                    <th>Sobra</th>
+                    <th>Diferença</th>
+                    <th>Status</th>
+                    <th>Obs</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if registros %}
+                    {% for item in registros %}
+                    <tr>
+                        <td>{{ item.data_br }}</td>
+                        <td>{{ item.dia_semana }}</td>
+                        <td>
+                            <a href="{{ url_for('ver_semana', semana_ref=item.semana_referencia) }}" class="badge-semana">
+                                {{ item.semana_referencia }}
+                            </a>
+                        </td>
+                        <td>R$ {{ "%.2f"|format(item.meta) }}</td>
+                        <td class="{% if item.status == 'positivo' %}valor-positivo{% elif item.status == 'negativo' %}valor-negativo{% endif %}">
+                            R$ {{ "%.2f"|format(item.ganho) }}
+                        </td>
+                        <td>R$ {{ "%.2f"|format(item.sobra) }}</td>
+                        <td class="{% if item.diferenca >= 0 %}valor-positivo{% else %}valor-negativo{% endif %}">
+                            R$ {{ "%.2f"|format(item.diferenca) }}
+                        </td>
+                        <td>
+                            {% if item.status == "folga" %}
+                                <span class="badge-folga">Folga</span>
+                            {% elif item.status == "positivo" %}
+                                <span class="badge-positivo">Meta batida</span>
+                            {% else %}
+                                <span class="badge-negativo">Abaixo da meta</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.observacao if item.observacao else "-" }}</td>
+                        <td class="acoes-linha">
+                            <a href="/editar/{{ item.id }}" class="btn-tabela">Editar</a>
+                            <a href="/excluir-registro/{{ item.id }}" class="btn-excluir" onclick="return confirm('Tem certeza?')">Excluir</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="10" class="sem-registros">Nenhum registro encontrado.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer class="footer-institucional">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>Controle Financeiro do Entregador</h3>
+            <p>
+                Plataforma de planejamento mensal, acompanhamento diário e controle semanal
+                de ganhos, metas e antecipações.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Navegação</h4>
+            <a href="/">Dashboard</a>
+            <a href="/planejar-mes">Planejar Mês</a>
+            <a href="/logout">Sair</a>
+        </div>
+
+        <div class="footer-info">
+            <h4>Sistema</h4>
+            <p>Organização financeira com foco em clareza, rotina e controle.</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Controle Financeiro do Entregador. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script>
+const labels = {{ chart_labels|safe }};
+const metas = {{ chart_metas|safe }};
+const ganhos = {{ chart_ganhos|safe }};
+const ganhosAcumulados = {{ chart_ganhos_acumulados|safe }};
+
+new Chart(document.getElementById("graficoMetasGanhos"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [
+            {
+                label: "Meta",
+                data: metas,
+                backgroundColor: "#2563eb",
+                borderRadius: 6
+            },
+            {
+                label: "Ganho",
+                data: ganhos,
+                backgroundColor: "#facc15",
+                borderRadius: 6
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: "top"
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById("graficoEvolucao"), {
+    type: "line",
+    data: {
+        labels: labels,
+        datasets: [
+            {
+                label: "Ganho acumulado",
+                data: ganhosAcumulados,
+                borderColor: "#2563eb",
+                backgroundColor: "rgba(37, 99, 235, 0.10)",
+                fill: true,
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                position: "top"
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

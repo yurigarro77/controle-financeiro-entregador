@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejar Mês</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-planejar">
+            <div class="planejar-topo">
+                <div>
+                    <h1>Planejar Mês</h1>
+                    <p class="planejar-subtitulo">
+                        Defina as metas por dia da semana e gere automaticamente todo o mês.
+                    </p>
+                </div>
+            </div>
+
+            {% if erro %}
+            <div class="alerta-erro">
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="form-planejar">
+                <div class="grid-planejar-topo">
+                    <div class="campo-form">
+                        <label for="ano">Ano</label>
+                        <input type="number" name="ano" id="ano" placeholder="2026" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="mes">Mês</label>
+                        <select name="mes" id="mes" required>
+                            <option value="">Selecione</option>
+                            <option value="1">Janeiro</option>
+                            <option value="2">Fevereiro</option>
+                            <option value="3">Março</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Maio</option>
+                            <option value="6">Junho</option>
+                            <option value="7">Julho</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bloco-metas">
+                    <div class="bloco-metas-topo">
+                        <h2>Metas por dia da semana</h2>
+                        <p>Preencha quanto você quer atingir em cada dia.</p>
+                    </div>
+
+                    <div class="grid-metas">
+                        <div class="campo-form">
+                            <label for="meta_segunda">Segunda-feira</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_segunda" id="meta_segunda" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_terca">Terça-feira</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_terca" id="meta_terca" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_quarta">Quarta-feira</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_quarta" id="meta_quarta" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_quinta">Quinta-feira</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_quinta" id="meta_quinta" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_sexta">Sexta-feira</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_sexta" id="meta_sexta" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_sabado">Sábado</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_sabado" id="meta_sabado" required>
+                            </div>
+                        </div>
+
+                        <div class="campo-form">
+                            <label for="meta_domingo">Domingo</label>
+                            <div class="input-com-prefixo">
+                                <span>R$</span>
+                                <input type="number" step="0.01" name="meta_domingo" id="meta_domingo" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acoes-planejar">
+                    <a href="/" class="btn btn-secundario">Voltar</a>
+                    <button type="submit" class="btn-salvar-planejamento">Gerar mês</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-auth">
+            <div class="auth-topo">
+                <h1>Entrar</h1>
+                <p>Acesse sua conta com email ou celular.</p>
+            </div>
+
+            <form method="POST" class="form-auth">
+                <div class="campo-form">
+                    <label for="login" class="{% if campo_login_erro %}label-erro{% endif %}">
+                        Email ou celular
+                    </label>
+
+                    <input
+                        type="text"
+                        name="login"
+                        id="login"
+                        placeholder="Digite seu email ou celular"
+                        value="{{ login_valor if login_valor else '' }}"
+                        class="{% if campo_login_erro %}input-erro{% endif %}"
+                        required
+                    >
+
+                    {% if erro_login %}
+                    <div class="erro-inline">
+                        <span class="erro-icone">!</span>
+                        <span>{{ erro_login }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="campo-form">
+                    <label for="senha" class="{% if campo_senha_erro %}label-erro{% endif %}">
+                        Senha
+                    </label>
+
+                    <div class="senha-wrapper {% if campo_senha_erro %}senha-wrapper-erro{% endif %}">
+                        <input
+                            type="password"
+                            name="senha"
+                            id="senha"
+                            placeholder="Digite sua senha"
+                            required
+                        >
+                        <button type="button" class="toggle-senha" onclick="toggleSenha('senha', this)">👁</button>
+                    </div>
+
+                    {% if erro_senha %}
+                    <div class="erro-inline">
+                        <span class="erro-icone">!</span>
+                        <span>{{ erro_senha }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-auth">Entrar</button>
+
+                <div class="auth-link-extra-central">
+                    <a href="/esqueci-senha">Esqueci a senha</a>
+                </div>
+            </form>
+
+            <div class="auth-rodape">
+                <p>Não tem conta?</p>
+                <a href="/registro">Criar conta</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSenha(id, botao) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+            botao.textContent = input.type === "password" ? "👁" : "🙈";
+        }
+    </script>
+</body>
+</html>

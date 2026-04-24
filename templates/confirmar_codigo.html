@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar código</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-auth">
+            <div class="auth-topo">
+                <h1>Confirmar código</h1>
+                <p>Digite o código enviado para o seu email.</p>
+            </div>
+
+            {% if erro %}
+            <div class="alerta-erro">
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="form-auth">
+                <div class="campo-form">
+                    <label for="codigo">Código</label>
+                    <input type="text" name="codigo" id="codigo" maxlength="6" required>
+                </div>
+
+                <button type="submit" class="btn-auth">Confirmar código</button>
+            </form>
+
+            <div class="auth-rodape">
+                <a href="/login">Voltar para login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

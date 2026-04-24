@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Dia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container form-container">
+        <h1>Adicionar Registro do Dia</h1>
+
+        <form method="POST">
+            <label for="data">Data</label>
+            <input type="date" name="data" id="data" required>
+
+            <label for="meta">Meta (R$)</label>
+            <input type="number" step="0.01" name="meta" id="meta" required>
+
+            <label for="ganho">Ganho (R$)</label>
+            <input type="number" step="0.01" name="ganho" id="ganho" required>
+
+            <button type="submit">Salvar</button>
+        </form>
+
+        <a href="/" class="btn btn-secundario">Voltar</a>
+    </div>
+</body>
+</html>

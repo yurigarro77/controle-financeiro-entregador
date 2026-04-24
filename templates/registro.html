@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-auth card-auth-largo">
+            <div class="auth-topo">
+                <h1>Criar conta</h1>
+                <p>Preencha seus dados para acessar seu painel financeiro.</p>
+            </div>
+
+            {% if erro %}
+            <div class="alerta-erro">
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            <form method="POST" class="form-auth">
+                <div class="grid-auth">
+                    <div class="campo-form">
+                        <label for="nome">Nome</label>
+                        <input type="text" name="nome" id="nome" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="sobrenome">Sobrenome</label>
+                        <input type="text" name="sobrenome" id="sobrenome" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="data_nascimento">Data de nascimento</label>
+                        <input type="date" name="data_nascimento" id="data_nascimento" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="cpf">CPF</label>
+                        <input type="text" name="cpf" id="cpf" placeholder="000.000.000-00" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="telefone">Celular</label>
+                        <input type="text" name="telefone" id="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="senha">Senha</label>
+                        <div class="senha-wrapper">
+                            <input type="password" name="senha" id="senha" required>
+                            <button type="button" class="toggle-senha" onclick="toggleSenha('senha', this)">👁</button>
+                        </div>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="confirmar_senha">Confirmar senha</label>
+                        <div class="senha-wrapper">
+                            <input type="password" name="confirmar_senha" id="confirmar_senha" required>
+                            <button type="button" class="toggle-senha" onclick="toggleSenha('confirmar_senha', this)">👁</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label for="metodo_verificacao">Método de confirmação</label>
+                    <select name="metodo_verificacao" id="metodo_verificacao" required>
+                        <option value="">Selecione</option>
+                        <option value="email">Email</option>
+                        <option value="sms">SMS</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-auth">Cadastrar</button>
+            </form>
+
+            <div class="auth-rodape">
+                <p>Já tem conta?</p>
+                <a href="/login">Entrar</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSenha(id, botao) {
+            const input = document.getElementById(id);
+            input.type = input.type === "password" ? "text" : "password";
+            botao.textContent = input.type === "password" ? "👁" : "🙈";
+        }
+    </script>
+</body>
+</html>

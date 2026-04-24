@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo da Semana</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="pagina-topo">
+            <h1>Semana {{ semana_ref }}</h1>
+
+            <div class="topo-acoes">
+                <a href="/" class="btn btn-secundario">Voltar</a>
+                <a href="{{ url_for('tela_antecipacao', semana_ref=semana_ref) }}" class="btn btn-amarelo">
+                    Registrar Antecipação
+                </a>
+            </div>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total de Meta</h3>
+                <p>R$ {{ "%.2f"|format(total_meta) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total de Ganho</h3>
+                <p>R$ {{ "%.2f"|format(total_ganho) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total de Sobra</h3>
+                <p>R$ {{ "%.2f"|format(total_sobra) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Diferença Total</h3>
+                <p>R$ {{ "%.2f"|format(total_diferenca) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Antecipado</h3>
+                <p>R$ {{ "%.2f"|format(total_antecipado) }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Valor a Receber</h3>
+                <p>R$ {{ "%.2f"|format(valor_receber) }}</p>
+            </div>
+        </div>
+
+        <div class="tabela-wrapper" style="margin-bottom: 24px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Dia</th>
+                        <th>Meta</th>
+                        <th>Ganho</th>
+                        <th>Sobra</th>
+                        <th>Diferença</th>
+                        <th>Status</th>
+                        <th>Observação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if registros %}
+                        {% for item in registros %}
+                            <tr>
+                                <td>{{ item.data_br if item.data_br else item.data }}</td>
+                                <td>{{ item.dia_semana }}</td>
+                                <td>R$ {{ "%.2f"|format(item.meta) }}</td>
+                                <td class="{% if item.status == 'positivo' %}valor-positivo{% elif item.status == 'negativo' %}valor-negativo{% endif %}">
+                                    R$ {{ "%.2f"|format(item.ganho) }}
+                                </td>
+                                <td>R$ {{ "%.2f"|format(item.sobra) }}</td>
+                                <td class="{% if item.diferenca >= 0 %}valor-positivo{% else %}valor-negativo{% endif %}">
+                                    R$ {{ "%.2f"|format(item.diferenca) }}
+                                </td>
+                                <td>
+                                    {% if item.status == "folga" %}
+                                        <span class="badge badge-folga">Folga</span>
+                                    {% elif item.status == "positivo" %}
+                                        <span class="badge badge-positivo">Meta batida</span>
+                                    {% else %}
+                                        <span class="badge badge-negativo">Abaixo da meta</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ item.observacao if item.observacao else "-" }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="8" class="sem-registros">Nenhum registro nesta semana.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="tabela-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data da antecipação</th>
+                        <th>Valor</th>
+                        <th>Observação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if antecipacoes %}
+                        {% for item in antecipacoes %}
+                            <tr>
+                                <td>{{ item.data_antecipacao }}</td>
+                                <td>R$ {{ "%.2f"|format(item.valor) }}</td>
+                                <td>{{ item.observacao if item.observacao else "-" }}</td>
+                                <td>
+                                    <a href="/excluir-antecipacao/{{ item.id }}/{{ semana_ref }}"
+                                       class="btn btn-excluir"
+                                       onclick="return confirm('Tem certeza que deseja excluir esta antecipação?')">
+                                        Excluir
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="sem-registros">Nenhuma antecipação registrada nesta semana.</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

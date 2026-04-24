@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Dia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="pagina-centralizada">
+        <div class="card-antecipacao">
+            
+            <div class="antecipacao-topo">
+                <div>
+                    <h1>Editar Registro</h1>
+                    <p class="antecipacao-subtitulo">
+                        Atualize os valores do dia selecionado.
+                    </p>
+                </div>
+
+                <div class="semana-chip">
+                    <span>Data</span>
+                    <strong>{{ registro.data }}</strong>
+                </div>
+            </div>
+
+            <form method="POST" class="form-antecipacao">
+
+                <div class="campo-form">
+                    <label>Dia da semana</label>
+                    <input type="text" value="{{ registro.dia_semana }}" disabled>
+                </div>
+
+                <div class="campo-form">
+                    <label>Meta (R$)</label>
+                    <div class="input-com-prefixo">
+                        <span>R$</span>
+                        <input type="number" step="0.01" name="meta" value="{{ registro.meta }}" required>
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label>Ganho (R$)</label>
+                    <div class="input-com-prefixo">
+                        <span>R$</span>
+                        <input type="number" step="0.01" name="ganho" value="{{ registro.ganho }}" required>
+                    </div>
+                </div>
+
+                <div class="campo-form">
+                    <label>Observação</label>
+                    <input type="text" name="observacao" value="{{ registro.observacao }}">
+                </div>
+
+                <div class="checkbox-linha">
+                    <input type="checkbox" name="folga" {% if registro.folga == 1 %}checked{% endif %}>
+                    <label>Marcar como folga</label>
+                </div>
+
+                <div class="acoes-antecipacao">
+                    <a href="/" class="btn btn-secundario">Voltar</a>
+
+                    <button type="submit" class="btn-salvar-edicao">
+                        Salvar alterações
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>
